@@ -1,32 +1,32 @@
 # Syllable
 
-Uma biblioteca Haskell para separação de palavras portuguesas em sílabas usando regras fonéticas.
+A Haskell library for splitting Portuguese words into syllables using phonetic rules.
 
-## Status do Projeto ✅
+## Project status ✅
 
-- ✅ Separação automática de sílabas implementada
-- ✅ API REST completa com Servant
-- ✅ Interface de linha de comando funcional
-- ✅ Tratamento de palavras compostas com hífen
-- ✅ Ignora pontuação na entrada
-- ✅ 100% cobertura de documentação Haddock
-- ✅ Testes automatizados passando
-- ✅ Build limpo sem warnings de compilação
-- ✅ Código profissional e bem documentado
+- ✅ Automatic syllable splitting implemented
+- ✅ Complete REST API with Servant
+- ✅ Working command-line interface
+- ✅ Compound words with hyphens handled
+- ✅ Punctuation ignored in input
+- ✅ 100% Haddock documentation coverage
+- ✅ Automated tests passing
+- ✅ Clean build without compiler warnings
+- ✅ Professional, well-documented code
 
-## Funcionalidades
+## Features
 
-- Separa automaticamente sílabas em português brasileiro
-- Suporte a vogais acentuadas e nasalizadas
-- Tratamento de grupos consonantais perfeitos (pr, br, tr, etc.)
-- Sistema de exceções para palavras irregulares
-- Tratamento de palavras compostas com hífen
-- Ignora pontuação na entrada
-- Interface de linha de comando e API REST
+- Automatically splits syllables in Brazilian Portuguese
+- Supports accented and nasalized vowels
+- Handles perfect consonant clusters (pr, br, tr, etc.)
+- Exception system for irregular words
+- Handles compound words with hyphens
+- Ignores punctuation in input
+- Command-line interface and REST API
 
-## Como usar
+## How to use
 
-### Como biblioteca
+### As a library
 
 ```haskell
 import Syllable.Core
@@ -36,21 +36,21 @@ case syllabify "palavra" of
     Left error -> putStrLn $ "Erro: " ++ error
 ```
 
-### Como executável
+### As an executable
 
 ```bash
-# Silabificar palavras
+# Syllabify words
 cabal run syllable-exe -- tecnologia "aero-espacial"
 
-# Iniciar API REST
+# Start the REST API
 cabal run syllable-exe -- api
 ```
 
-### Como backend REST
+### As a REST backend
 
 **Endpoint:** `POST /syllabify`
 
-**Requisição:**
+**Request:**
 
 ```json
 {
@@ -58,7 +58,7 @@ cabal run syllable-exe -- api
 }
 ```
 
-**Resposta:**
+**Response:**
 
 ```json
 {
@@ -83,16 +83,16 @@ cabal run syllable-exe -- api
 }
 ```
 
-A API ignora pontuação e processa todas as palavras do texto.
+The API ignores punctuation and processes every word in the text.
 
-## Estrutura do projeto
+## Project structure
 
-- `src/Syllable/Core.hs` - Lógica principal de silabação
-- `src/Syllable/API.hs` - API REST com Servant
-- `app/Main.hs` - CLI e inicialização do backend
-- `test/Spec.hs` - Testes automatizados
+- `src/Syllable/Core.hs` - Main syllabification logic
+- `src/Syllable/API.hs` - REST API with Servant
+- `app/Main.hs` - CLI and backend startup
+- `test/Spec.hs` - Automated tests
 
-## Compilação e execução
+## Building and running
 
 ```bash
 cabal build
@@ -101,15 +101,15 @@ cabal run syllable-exe -- "exemplo"
 cabal run syllable-exe -- api
 ```
 
-## Regras de silabação implementadas
+## Syllabification rules implemented
 
-1. **Princípio do Onset Máximo**: Consoantes intervocálicas preferem o onset da sílaba seguinte
-2. **Preservação de Clusters**: Grupos consonantais válidos (pr, br, cl, etc.) são mantidos
-3. **Tratamento de hífen**: Palavras compostas são silabificadas corretamente
-4. **Hiato especial**: Ditongos ortográficos antes de "nh" são tratados como hiato
+1. **Maximal Onset Principle**: intervocalic consonants prefer the onset of the following syllable
+2. **Cluster Preservation**: valid consonant groups (pr, br, cl, etc.) are kept together
+3. **Hyphen handling**: compound words are syllabified correctly
+4. **Special hiatus**: orthographic diphthongs before "nh" are treated as hiatus
 
-## Dependências
+## Dependencies
 
-- Haskell com Cabal
-- Servant para API REST
-- Hspec para testes
+- Haskell with Cabal
+- Servant for the REST API
+- Hspec for tests

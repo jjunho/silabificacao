@@ -130,7 +130,6 @@ syllable/
 │   ├── src/Syllable/  # Source code
 │   ├── test/          # Tests
 │   └── syllable.cabal # Cabal configuration
-│   └── dist-newstyle/build/x86_64-linux/ghc-9.10.1/syllable-0.1.0.0/doc/html/syllable/index.html # Haddock
 ├── frontend/          # Elm interface
 │   ├── src/           # Elm code
 │   ├── elm-land.json  # Elm Land configuration

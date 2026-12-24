@@ -1,4 +1,4 @@
-# Frontend - Separador de Sílabas
+# Frontend - Syllable Splitter
 >
 > Built with [Elm Land](https://elm.land) 🌈
 
@@ -9,23 +9,23 @@
 npx elm-land server
 ```
 
-O frontend será executado em `http://localhost:1234`.
+The frontend runs at `http://localhost:1234`.
 
-**Nota:** Certifique-se de que o backend Haskell também esteja rodando:
+**Note:** Make sure the Haskell backend is also running:
 
 ```bash
 cd ../backend
 cabal run syllable-exe -- api
 ```
 
-O backend será executado em `http://localhost:8080` e o frontend fará proxy das requisições `/api` para ele.
+The backend runs at `http://localhost:8080` and the frontend proxies `/api` requests to it.
 
-## Funcionalidades
+## Features
 
-- Interface web para separação de sílabas
-- Suporte a texto multilinha
-- Exibição clara dos resultados com sílabas separadas por hífen
-- Tratamento de erros de rede e API
+- Web interface for syllable splitting
+- Multi-line text support
+- Clear display of results with syllables separated by hyphens
+- Network and API error handling
 
 ## Deploying to production
 

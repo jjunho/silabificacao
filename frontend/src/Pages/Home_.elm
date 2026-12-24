@@ -148,10 +148,11 @@ viewInputForm : Model -> Html Msg
 viewInputForm model =
     Html.div [ class "box" ]
         [ Html.div [ class "field" ]
-            [ Html.label [ class "label" ] [ Html.text "Digite o texto a ser silabificado:" ]
+            [ Html.label [ class "label", Html.Attributes.for "syllabify-input" ] [ Html.text "Digite o texto a ser silabificado:" ]
             , Html.div [ class "control" ]
                 [ Html.textarea
                     [ class "textarea is-medium"
+                    , Html.Attributes.id "syllabify-input"
                     , Html.Attributes.placeholder "Exemplo: tecnologia aero-espacial"
                     , Html.Attributes.value model.inputText
                     , Html.Events.onInput UpdateInputText
@@ -178,20 +179,20 @@ viewResults : Api.Data (List SyllabifyWord) -> Html Msg
 viewResults syllabificationData =
     case syllabificationData of
         Api.Loading ->
-            Html.div [ class "notification is-info has-text-centered" ] [ Html.text "Processando..." ]
+            Html.div [ class "notification is-info has-text-centered", Html.Attributes.attribute "role" "status", Html.Attributes.attribute "aria-live" "polite" ] [ Html.text "Processando..." ]
 
         Api.Success syllabifiedWords ->
             if List.isEmpty syllabifiedWords then
                 Html.div [ class "notification is-warning has-text-centered" ] [ Html.text "Digite um texto e clique em \"Silabificar\" para ver os resultados." ]
 
             else
-                Html.div [ class "box" ]
+                Html.div [ class "box", Html.Attributes.attribute "role" "status", Html.Attributes.attribute "aria-live" "polite" ]
                     [ Html.h3 [ class "title is-4" ] [ Html.text "Resultado:" ]
                     , Html.div [] (List.map viewSyllabifiedWord syllabifiedWords)
                     ]
 
         Api.Failure httpError ->
-            Html.div [ class "notification is-danger has-text-centered" ] [ Html.text (Api.toUserFriendlyMessage httpError) ]
+            Html.div [ class "notification is-danger has-text-centered", Html.Attributes.attribute "role" "alert" ] [ Html.text (Api.toUserFriendlyMessage httpError) ]
 
 
 {-| Renderiza uma palavra silabificada como tags Bulma.

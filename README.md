@@ -1,31 +1,33 @@
-# Separador de Sílabas
+# Syllable Splitter
 
-Um projeto completo para separação automática de sílabas em português, implementado com Haskell no backend e Elm no frontend, utilizando Bulma CSS via Elm-Bulma para uma interface moderna e responsiva.
+**English** | [Português](README.pt-BR.md)
 
-## Arquitetura
+A complete project for automatic syllable segmentation in Portuguese, implemented with Haskell on the backend and Elm on the frontend, using Bulma CSS via Elm-Bulma for a modern, responsive interface.
 
-- **Backend (Haskell)**: API REST implementada com Servant, algoritmos de silabificação baseados em regras fonéticas portuguesas, testes automatizados e CLI.
-- **Frontend (Elm + Elm Land + Elm-Bulma)**: SPA responsiva, integração REST, componentes visuais Bulma, tratamento de erros, layout adaptativo e UX aprimorada.
+## Architecture
 
-## Funcionalidades
+- **Backend (Haskell)**: REST API implemented with Servant, syllabification algorithms based on Portuguese phonetic rules, automated tests and a CLI.
+- **Frontend (Elm + Elm Land + Elm-Bulma)**: responsive SPA, REST integration, Bulma visual components, error handling, adaptive layout and improved UX.
 
-- ✅ Separação automática de sílabas baseada em regras fonéticas
-- ✅ Suporte a palavras compostas, hiatos e ditongos
-- ✅ API REST para integração
-- ✅ Interface web moderna, responsiva e acessível (Bulma CSS)
-- ✅ Componentes Elm-Bulma para formulário, botões, notificações e layout
-- ✅ Tratamento robusto de erros e feedback visual
-- ✅ Testes automatizados (backend)
+## Features
 
-## Como executar
+- ✅ Automatic syllable segmentation based on phonetic rules
+- ✅ Support for compound words, hiatus and diphthongs
+- ✅ REST API for integration
+- ✅ Modern, responsive web interface (Bulma CSS)
+- ✅ Elm-Bulma components for forms, buttons, notifications and layout
+- ✅ Robust error handling and visual feedback
+- ✅ Automated tests (backend)
 
-### Pré-requisitos
+## How to run
 
-- Haskell/Cabal (para o backend)
-- Node.js v18+ (para o frontend)
-- Elm (instalado automaticamente pelo elm-land)
+### Prerequisites
 
-### Executando o projeto completo
+- Haskell/Cabal (for the backend)
+- Node.js v18+ (for the frontend)
+- Elm (installed automatically by elm-land)
+
+### Running the full project
 
 1. **Backend:**
 
@@ -34,7 +36,7 @@ Um projeto completo para separação automática de sílabas em português, impl
    cabal run syllable-exe -- api
    ```
 
-   O backend ficará disponível em `http://localhost:8080`
+   The backend will be available at `http://localhost:8080`
 
 2. **Frontend:**
 
@@ -43,11 +45,11 @@ Um projeto completo para separação automática de sílabas em português, impl
    npx elm-land server
    ```
 
-   O frontend ficará disponível em `http://localhost:1234`
+   The frontend will be available at `http://localhost:1234`
 
-   > **Dica:** O frontend utiliza Elm-Bulma para estilização. Os componentes visuais (formulário, botões, notificações) são implementados com classes Bulma e helpers Elm-Bulma, garantindo responsividade e visual limpo.
+   > **Tip:** The frontend uses Elm-Bulma for styling. Visual components (forms, buttons, notifications) are implemented with Bulma classes and Elm-Bulma helpers, ensuring responsiveness and a clean look.
 
-### Testando a API
+### Testing the API
 
 ```bash
 curl -X POST http://localhost:8080/syllabify \
@@ -55,20 +57,20 @@ curl -X POST http://localhost:8080/syllabify \
    -d '{"text": "tecnologia aero-espacial"}'
 ```
 
-### Usando a interface web
+### Using the web interface
 
-Acesse `http://localhost:1234` e utilize o formulário para digitar palavras ou frases. O resultado é exibido com separação silábica, usando tags Bulma para destaque visual. Notificações de erro e carregamento são exibidas com cores e layout Bulma.
+Open `http://localhost:1234` and use the form to enter words or sentences. The result is shown with syllable separation, using Bulma tags for visual highlight. Error and loading notifications are displayed with Bulma colors and layout.
 
-### Usando a CLI
+### Using the CLI
 
 ```bash
 cd backend
 cabal run syllable-exe -- "tecnologia aero-espacial"
 ```
 
-## Exemplos de uso
+## Usage examples
 
-| Palavra       | Sílabas            |
+| Word          | Syllables          |
 | ------------- | ------------------ |
 | tecnologia    | tec-no-lo-gi-a     |
 | aero-espacial | a-e-ro-es-pa-cial  |
@@ -77,29 +79,29 @@ cabal run syllable-exe -- "tecnologia aero-espacial"
 | silabificação | si-la-bi-fi-ca-ção |
 | automação     | au-to-ma-ção       |
 
-## Desenvolvimento
+## Development
 
 ### Backend
 
 ```bash
 cd backend
-cabal build    # Compilar
-cabal test     # Executar testes
-cabal run      # Executar aplicação
+cabal build    # Build
+cabal test     # Run tests
+cabal run      # Run application
 ```
 
 ### Frontend
 
 ```bash
 cd frontend
-npx elm-land server    # Servidor de desenvolvimento
-npx elm-land build     # Build para produção
+npx elm-land server    # Development server
+npx elm-land build     # Production build
 ```
 
-#### Desenvolvimento visual
+#### Visual development
 
-- O frontend utiliza Elm-Bulma (surprisetalk/elm-bulma) para componentes visuais.
-- Para criar novos componentes, use helpers Bulma ou classes Bulma diretamente:
+- The frontend uses Elm-Bulma (surprisetalk/elm-bulma) for visual components.
+- To create new components, use Bulma helpers or Bulma classes directly:
 
 ```elm
 Html.div [ class "notification is-info" ] [ Html.text "Mensagem" ]
@@ -107,54 +109,54 @@ Html.button [ class "button is-primary" ] [ Html.text "Enviar" ]
 Html.textarea [ class "textarea" ] []
 ```
 
-- Notificações, botões e formulários seguem o padrão Bulma para responsividade e acessibilidade.
-- Para personalizar, consulte a [documentação Bulma](https://bulma.io/documentation/) e [Elm-Bulma](https://package.elm-lang.org/packages/surprisetalk/elm-bulma/latest/).
+- Notifications, buttons and forms follow the Bulma pattern for responsiveness and accessibility.
+- To customize, see the [Bulma documentation](https://bulma.io/documentation/) and [Elm-Bulma](https://package.elm-lang.org/packages/surprisetalk/elm-bulma/latest/).
 
-## Algoritmo de Silabificação
+## Syllabification algorithm
 
-O algoritmo implementa regras fonéticas portuguesas incluindo:
+The algorithm implements Portuguese phonetic rules including:
 
-- **Sílaba aberta/fechada**: Baseada na posição das vogais
-- **Encontros consonantais**: Regras para grupos de consoantes
-- **Hiatos e ditongos**: Tratamento especial para sequências vocálicas
-- **Palavras compostas**: Separação correta em hífen
-- **Casos especiais**: Hiato antes de NH, grupos consonantais complexos, exceções fonéticas
+- **Open/closed syllable**: based on vowel position
+- **Consonant clusters**: rules for consonant groups
+- **Hiatus and diphthongs**: special handling for vowel sequences
+- **Compound words**: correct splitting at hyphens
+- **Special cases**: hiatus before NH, complex consonant clusters, phonetic exceptions
 
-## Estrutura do Projeto
+## Project structure
 
 ```
 syllable/
-├── backend/           # API Haskell
-│   ├── src/Syllable/  # Código fonte
-│   ├── test/          # Testes
-│   └── syllable.cabal # Configuração Cabal
+├── backend/           # Haskell API
+│   ├── src/Syllable/  # Source code
+│   ├── test/          # Tests
+│   └── syllable.cabal # Cabal configuration
 │   └── dist-newstyle/build/x86_64-linux/ghc-9.10.1/syllable-0.1.0.0/doc/html/syllable/index.html # Haddock
-├── frontend/          # Interface Elm
-│   ├── src/           # Código Elm
-│   ├── elm-land.json  # Configuração Elm Land
-│   └── elm.json       # Dependências Elm
-└── .github/           # Documentação
+├── frontend/          # Elm interface
+│   ├── src/           # Elm code
+│   ├── elm-land.json  # Elm Land configuration
+│   └── elm.json       # Elm dependencies
+└── .github/           # Documentation
 ```
 
-## Documentação
+## Documentation
 
-- [Documentação Haddock do backend (Haskell)](docs/haddock/index.html)
+- [Backend Haddock documentation (Haskell)](docs/haddock/index.html)
 
-## Contribuição
+## Contributing
 
-1. Fork o projeto
-2. Crie uma branch para sua feature (`git checkout -b feature/nova-feature`)
-3. Commit suas mudanças (`git commit -am 'Adiciona nova feature'`)
-4. Push para a branch (`git push origin feature/nova-feature`)
-5. Abra um Pull Request
+1. Fork the project
+2. Create a branch for your feature (`git checkout -b feature/new-feature`)
+3. Commit your changes (`git commit -am 'Add new feature'`)
+4. Push to the branch (`git push origin feature/new-feature`)
+5. Open a Pull Request
 
-### Dicas para contribuir no frontend
+### Frontend contribution tips
 
-- Use componentes Bulma para manter o padrão visual
-- Teste responsividade e acessibilidade
-- Documente novos componentes e páginas
-- Siga o padrão Elm Land para rotas e páginas
+- Use Bulma components to keep the visual pattern
+- Test responsiveness and accessibility
+- Document new components and pages
+- Follow the Elm Land pattern for routes and pages
 
-## Licença
+## License
 
-Este projeto está sob a licença MIT. Veja o arquivo `LICENSE` para mais detalhes.
+This project is under the MIT license. See the `LICENSE` file for details.
